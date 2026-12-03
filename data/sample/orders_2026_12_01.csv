@@ -1,0 +1,21 @@
+order_id,customer_name,city,product,category,quantity,unit_price,order_date,status
+1001,Ravi Kumar,Hyderabad,Laptop,Electronics,1,55000,2026-12-01,DELIVERED
+1002,Priya Sharma,bangalore,Headphones,Electronics,2,1500,2026-12-01,DELIVERED
+1003,Arjun Reddy,Chennai,T-Shirt,Clothing,3,499,2026-12-01,CANCELLED
+1004,Sneha Patel,Mumbai,Mobile Phone,Electronics,1,22000,2026-12-01,DELIVERED
+1005,Kiran Rao,HYDERABAD,Rice Bag 10kg,Grocery,2,650,2026-12-01,DELIVERED
+1002,Priya Sharma,bangalore,Headphones,Electronics,2,1500,2026-12-01,DELIVERED
+1006,Anjali Singh,Delhi,Jeans,Clothing,2,1299,2026-12-02,DELIVERED
+1007,,Pune,Shoes,Clothing,1,2499,2026-12-02,DELIVERED
+1008,Vikram Joshi, Mumbai ,Smart Watch,Electronics,1,4999,2026-12-02,SHIPPED
+1009,Meena Iyer,Chennai,Cooking Oil 5L,Grocery,1,899,2026-12-02,DELIVERED
+1010,Rahul Verma,Delhi,Laptop,Electronics,1,abc,2026-12-02,DELIVERED
+1011,Divya Nair,Bangalore,Kurta,Clothing,2,799,2026-12-03,DELIVERED
+1012,Suresh Babu,Hyderabad,Tablet,Electronics,1,18000,2026-12-03,DELIVERED
+1013,Lakshmi Devi,chennai,Atta 5kg,Grocery,3,280,2026-12-03,DELIVERED
+1014,Amit Shah,Pune,Bluetooth Speaker,Electronics,1,2999,2026-12-03,RETURNED
+1015,Pooja Gupta,Mumbai,Saree,Clothing,1,3499,2026-12-03,DELIVERED
+1016,Naveen Kumar,Hyderabad,Mobile Phone,Electronics,1,15000,2026-12-04,DELIVERED
+1017,Kavya Menon,Bangalore,Dal 1kg,Grocery,4,140,2026-12-04,DELIVERED
+1018,Rohit Das,Delhi,Hoodie,Clothing,1,1199,,DELIVERED
+1019,Swathi Reddy,Hyderabad,Earbuds,Electronics,2,1999,2026-12-04,DELIVERED
