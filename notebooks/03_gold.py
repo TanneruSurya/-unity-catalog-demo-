@@ -2,8 +2,8 @@
 # MAGIC %md
 # MAGIC # 03 · Gold layer
 # MAGIC **Input:** `practice_dev.silver.orders` (run `02_silver` first)
-# MAGIC **Output:** 7 report tables in `practice_dev.gold`:
-# MAGIC `kpi_summary`, `city_sales`, `category_sales`, `daily_sales`, `top_customers`, `product_ranking`, `order_status_summary`
+# MAGIC **Output:** 8 report tables in `practice_dev.gold`:
+# MAGIC `kpi_summary`, `city_sales`, `category_sales`, `daily_sales`, `top_customers`, `product_ranking`, `order_status_summary`, `city_category_sales`
 # MAGIC
 # MAGIC Revenue counts **completed sales only** (DELIVERED or SHIPPED).
 
@@ -88,6 +88,18 @@ status = (orders.groupBy("status")
           .orderBy(F.desc("orders")))
 save(status, "gold.order_status_summary", "Order count, value and % per status (delivered, cancelled, returned...).")
 
+# --- NEW: Sales per city and category (what each city buys) ---
+in_city = Window.partitionBy("city")
+city_category = (sales.groupBy("city", "category")
+                 .agg(F.count("*").alias("orders"),
+                      F.sum("quantity").alias("items_sold"),
+                      F.sum("gross_amount").alias("revenue"))
+                 .withColumn("share_of_city_revenue_pct",
+                             F.round(F.col("revenue") * 100 / F.sum("revenue").over(in_city), 1))
+                 .withColumn("rank_in_city", F.rank().over(in_city.orderBy(F.desc("revenue"))))
+                 .orderBy("city", "rank_in_city"))
+save(city_category, "gold.city_category_sales", "Revenue, items sold and % of city revenue for each city and category.")
+
 # COMMAND ----------
 
 display(spark.table("gold.kpi_summary"))
@@ -118,6 +130,11 @@ display(spark.table("gold.order_status_summary"))
 
 # COMMAND ----------
 
+display(spark.table("gold.city_category_sales"))
+
+# COMMAND ----------
+
 tables = ["gold.kpi_summary", "gold.city_sales", "gold.category_sales", "gold.daily_sales",
-          "gold.top_customers", "gold.product_ranking", "gold.order_status_summary"]
+          "gold.top_customers", "gold.product_ranking", "gold.order_status_summary",
+          "gold.city_category_sales"]
 dbutils.notebook.exit(json.dumps({t: spark.table(t).count() for t in tables}))
